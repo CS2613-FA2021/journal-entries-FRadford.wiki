@@ -15,7 +15,7 @@ for i in range(10):
     print("Hello World!")
 ```
 
-Notice the lack of brackets, the function "range", the indentation, even the print statement. Pay particular attention to the keyword "in", what is it doing? In this case, the range function is returning a list of numbers from 0 to 9, inclusive, which the for loop uses as the value of i for each iteration. The for loop in Python is really more similar to a for-each loop in Java, rather than checking a condition each time, it checks if the _iterable is exhausted_. 
+Notice the lack of brackets, the function "range", the indentation, even the print statement. In this case, the range function is returning a list of numbers from 0 to 9, inclusive, which the for loop uses as the value of i for each iteration. The for loop in Python is really more similar to a for-each loop in Java, rather than checking a condition each time, it checks if the _iterable is exhausted_. [More info](https://docs.python.org/3/reference/compound_stmts.html#for).
 
 Maybe you want to print all the values from a list, in Python that would go something like this:
 ```Python
@@ -24,11 +24,38 @@ numbers = [1, 4, 54, 2, -20]
 for num in numbers:
     print(num)
 ```
-Each iteration, the variable "num" is set to the next number in the list, first 1, then 4, then 54, and so on. With for loops being used so often to operate on each element of a list, this saves a bit of time and more importantly clearly communicates the intent of the programmer.
+Each iteration, the variable "num" is set to the next number in the list, first 1, then 4, then 54, and so on. While for loops are often used to operate on each element of a list, this saves a bit of time and more importantly clearly communicates the intent of the programmer.
 
+### Keywords
+Python is dynamically typed (or "duck" typed), which means that there is no need to explicitly declare the type of a variable, `foo = 5` will recognize that 5 is an integer and treat it as such. However, the language is also strongly typed, meaning that it will not automatically convert between incompatible types. In practice, numeric types can operate on each other, 5 + 4.5 will return 9.5, but ambiguous operations like "Hello" + 5 first requires 5 to be converted to a string ("Hello" + str(5)).
+
+Python also reserves some [keywords](https://docs.python.org/3/reference/lexical_analysis.html#keywords) with special meanings that may not be used as variable or class names:
+```
+False      await      else       import     pass
+None       break      except     in         raise
+True       class      finally    is         return
+and        continue   for        lambda     try
+as         def        from       nonlocal   while
+assert     del        global     not        with
+async      elif       if         or         yield
+```
+To highlight some of the more unique ones, "with" wraps a block of code with functionality at the start and end of the block, "as" is often used in conjunction with "with" to rename an identifier given by the wrapper, and "in" is used to operate on the items of an iterator.
+
+"with" is particularly useful when working with files, a block like this:
+```Python
+with open("example.txt", "r") as file:
+    do_something()
+    write_something()
+```
+Handles opening and closing the file automatically by calling the special object methods "\_\_enter\_\_" and "\_\_exit\_\_" on the object returned from the expression (in this case the "open" function). On a file object like this, that means simply returning itself in the "\_\_enter\_\_" method and closing the file in the "\_\_exit\_\_" method. [See also](https://docs.python.org/3/reference/compound_stmts.html#with).
+
+"in" is an interesting case as it behaves differently as part of a for loop than part of a conditional statement. When used with an if statement it will search the iterator to check if a value is inside it ([docs](https://docs.python.org/3/reference/expressions.html#in)), while when used as part of a for loop it's more to indicate what value each iteration will be assigned.
 
 ## Paradigms
-
+Python is really an object oriented programming language, while functions can be written outside of a class, everything that makes up the language is an object. Where Java has primitive types that are defined by the platform, even integers and floats are objects in Python.
 ## Data Structures and Libraries
-
+Objects, lists, dictionaries, etc.
 ## Under-the-hood
+The most common implementation of Python is CPython, which as the name implies, is implemented in C.
+## References
+[Python documentation](https://docs.python.org/3/reference)
