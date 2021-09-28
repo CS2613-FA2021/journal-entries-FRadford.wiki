@@ -52,10 +52,15 @@ Handles opening and closing the file automatically by calling the special object
 "in" is an interesting case as it behaves differently as part of a for loop than part of a conditional statement. When used with an if statement it will search the iterator to check if a value is inside it ([docs](https://docs.python.org/3/reference/expressions.html#in)), while when used as part of a for loop it's more to indicate what value each iteration will be assigned.
 
 ## Paradigms
-Python is really an object oriented programming language, while functions can be written outside of a class, everything that makes up the language is an object. Where Java has primitive types that are defined by the platform, even integers and floats are objects in Python.
+Python is really an object oriented programming language, while functions can be written outside of a class, everything that makes up the language is an object. Where Java has primitive types that are defined by the platform, even integers and floats are objects in Python. One of Python's main goals is to make programming easier and in many ways the language has been designed for ease of use over performance. This decision is one such feature, it makes interacting with the language far more consistent but it does sacrifice the performance benefits of simplifying those primitive types.
 ## Data Structures and Libraries
-Objects, lists, dictionaries, etc.
+Python supports a variety of data structures natively and allows new ones to be created easily using specialized classes. The most basic data structures supported are lists, dictionaries, tuples, sets, and objects. Lists are similar to Java's arrays in how they function, however they are not as efficient since they are implemented in a more flexible way. Python lists are dynamically allocated and the programmer does not need to specify the size of a list when it is created. In addition, lists can contain a mix of other types within them. While these two features make lists much more flexible than arrays, it also means that they are not as efficient as the more specialized array. Large lists in particular can slow down processing significantly even under fairly simple operations.
+Dictionaries are one of python's most useful data structures, each value in the dictionary is associated with a unique key allowing for a highly organized way of managing data.
+Tuples are similar to lists, however they are _immutable_, meaning that after they are created, the values within cannot be modified in the same way a list's items can. This allows them to be more efficient while maintaining many of the useful features of lists. They should not be used when the data will need to be modified in place as the tuple must be entirely recreated to modify any of the values inside.
+Sets are a unique kind of list and are even more efficient than other data structures. They have the limitation that each value must be unique, if the programmer attempts to add a duplicate value it simply will not be added to the set. While highly specialized, processing a set is much faster than processing a list.
+
+Python comes with an extensive standard library that includes modules to do many different things, for everything else, python includes a package manager "pip" that allows external libraries to be easily included in a python installation.
 ## Under-the-hood
-The most common implementation of Python is CPython, which as the name implies, is implemented in C.
+The most common implementation of Python is CPython, which as the name implies, is implemented in C. As mentioned previously, everything in Python is an object.
 ## References
 [Python documentation](https://docs.python.org/3/reference)
