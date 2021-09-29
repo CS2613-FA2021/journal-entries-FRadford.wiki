@@ -53,14 +53,31 @@ Handles opening and closing the file automatically by calling the special object
 
 ## Paradigms
 Python is really an object oriented programming language, while functions can be written outside of a class, everything that makes up the language is an object. Where Java has primitive types that are defined by the platform, even integers and floats are objects in Python. One of Python's main goals is to make programming easier and in many ways the language has been designed for ease of use over performance. This decision is one such feature, it makes interacting with the language far more consistent but it does sacrifice the performance benefits of simplifying those primitive types.
+
+Python offers the flexibility to choose object oriented design for complex problems or to write simple functions in a quick script to automate a daily task.
 ## Data Structures and Libraries
-Python supports a variety of data structures natively and allows new ones to be created easily using specialized classes. The most basic data structures supported are lists, dictionaries, tuples, sets, and objects. Lists are similar to Java's arrays in how they function, however they are not as efficient since they are implemented in a more flexible way. Python lists are dynamically allocated and the programmer does not need to specify the size of a list when it is created. In addition, lists can contain a mix of other types within them. While these two features make lists much more flexible than arrays, it also means that they are not as efficient as the more specialized array. Large lists in particular can slow down processing significantly even under fairly simple operations.
+### Data Structures
+Python supports a variety of data structures natively and allows new ones to be created easily using specialized classes. The most basic data structures supported are lists, dictionaries, tuples, sets, and objects. 
+
+Lists are similar to Java's arrays in how they function, however they are not as efficient since they are implemented in a more flexible way. Python lists are dynamically allocated and the programmer does not need to specify the size of a list when it is created. In addition, lists can contain a mix of other types within them. While these two features make lists much more flexible than arrays, it also means that they are not as efficient as the more specialized array. Large lists in particular can slow down processing significantly even under fairly simple operations.
+
 Dictionaries are one of python's most useful data structures, each value in the dictionary is associated with a unique key allowing for a highly organized way of managing data.
+
 Tuples are similar to lists, however they are _immutable_, meaning that after they are created, the values within cannot be modified in the same way a list's items can. This allows them to be more efficient while maintaining many of the useful features of lists. They should not be used when the data will need to be modified in place as the tuple must be entirely recreated to modify any of the values inside.
 Sets are a unique kind of list and are even more efficient than other data structures. They have the limitation that each value must be unique, if the programmer attempts to add a duplicate value it simply will not be added to the set. While highly specialized, processing a set is much faster than processing a list.
 
-Python comes with an extensive standard library that includes modules to do many different things, for everything else, python includes a package manager "pip" that allows external libraries to be easily included in a python installation.
+Any other data structure a system calls for like a linked list or a binary tree can be easily implemented using Python's classes in a similar way to any other object oriented language.
+
+### Libraries
+![](https://imgs.xkcd.com/comics/python.png)
+
+Python comes with an extensive standard library that includes modules to do a variety of different things, for everything else, python includes a package manager "pip" that allows external libraries to be easily included in a python installation. This relies on the [python package index](https://pypi.org/) which allows package developers to easily host their packages for other developers to download and install using pip. 
+
+With over 300,000 projects on PyPI, Python's extensive libraries are one of its greatest strengths. Some notable packages simplify web development, machine learning, big data, numerical analysis, and even game development. Almost anything a programmer might want to do is probably already implemented in a Python library.
 ## Under-the-hood
-The most common implementation of Python is CPython, which as the name implies, is implemented in C. As mentioned previously, everything in Python is an object.
+The most common implementation of Python is CPython, which as the name implies, is implemented in C. As mentioned previously, everything in Python is an object, which while flexible, does come with a performance impact. Python is not the language to choose when speed is a priority, many performance oriented python libraries actually call C functions to do heavy work because pure Python is simply not fast enough. Python is an open source language and most of its features have come from the community through Python Enhancement Proposals or [PEPs](https://www.python.org/dev/peps/) which are a great insight into the inner workings of the language.
 ## References
 [Python documentation](https://docs.python.org/3/reference)
+[PEPs](https://www.python.org/dev/peps/)
+[PyPI](https://pypi.org/)
+[xkcd](https://xkcd.com/353/)
