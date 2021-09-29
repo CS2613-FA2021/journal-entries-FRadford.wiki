@@ -77,7 +77,7 @@ With over 300,000 projects on PyPI, Python's extensive libraries are one of its 
 ## Under-the-hood
 The most common implementation of Python is CPython, which as the name implies, is implemented in C. As mentioned previously, everything in Python is an object, which while flexible, does come with a performance impact. Python is not the language to choose when speed is a priority, many performance oriented python libraries actually call C functions to do heavy work because pure Python is simply not fast enough. Python is an open source language and most of its features have come from the community through Python Enhancement Proposals or [PEPs](https://www.python.org/dev/peps/) which are a great insight into the inner workings of the language.
 ## References
-[Python documentation](https://docs.python.org/3/reference)
-[PEPs](https://www.python.org/dev/peps/)
-[PyPI](https://pypi.org/)
-[xkcd](https://xkcd.com/353/)
+- [Python documentation](https://docs.python.org/3/reference)
+- [PEPs](https://www.python.org/dev/peps/)
+- [PyPI](https://pypi.org/)
+- [xkcd](https://xkcd.com/353/)
