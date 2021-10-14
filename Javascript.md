@@ -1,8 +1,63 @@
 ## Syntax and Semantics
-- Similar to java in a lot of ways
-- Dynamically typed
-- Variables declared with var, let, const
-- Anonymous functions
+JavaScript's syntax is similar in many ways to Java's syntax but is generally less verbose and explicit. In Java, variables are statically typed and their type must be defined at creation and cannot change type during the execution of the program. JavaScript, like Python, is dynamically typed so variables are declared more generically and may be assigned to a different type at any time.
+### Variables
+Variables in JavaScript are dynamically typed, at definition there is no need to declare the type of the variable as it will be determined by the value it is assigned. To declare a variable, the keywords var, let, or const can be used -- let and const were introduced in 2015 in the ES6 specification to make variable behavior clearer. The three keywords differ in their scope, modifiability, and initial values. ([Article](https://www.freecodecamp.org/news/var-let-and-const-whats-the-difference/))
+#### Scope
+Scope is the most important difference between var and the new keywords. Scope refers to the availability of a variable, for example a variable in the global scope can be accessed by any function whereas a variable in a function's scope cannot be accessed from outside that function. 
+
+`var` can be in either global or function scope depending on where it is declared, if declared outside a function it will be global while if declared inside a function it will be restricted to that function. Sometimes the scope of a variable declared with var is unclear and can cause unexpected behavior.
+```JavaScript
+var example = "Some text";
+
+if (5 > 2) {
+    var example = "Some other text";
+}
+
+console.log(example); // Some other text
+```
+At first glance, I would assume that the example variable inside the if block is in that block's scope and has no effect outside of it but they are actually both in the same scope and the variable is overwritten.
+
+`let` and `const` are restricted to a "block" scope, they can only be used within the curly braces they are defined in. This more restricted approach makes scoping more consistent and easier to understand. The same example using let rather than var looks like this:
+```JavaScript
+let example = "Some text";
+
+if (5 > 2) {
+    let example = "Some other text";
+}
+
+console.log(example); // Some text
+```
+Since the second let statement is inside the if block, it is in a different scope than the let statement outside the block and does not effect the variable outside the block.
+
+#### Modifiability
+`var` allows both re-declaration and modification, this also contributes to the bug above as the language does not complain when the example variable is re-declared.
+
+`let` only allows modification and raises an error if a variable is re-declared in the same scope.
+
+`const` is neither re-declarable or modifiable, const variables are fixed throughout the program. The exception to this is objects, while the object cannot be changed, its attributes can.
+
+#### Initial Value / Hoisting
+In JavaScript all variable declarations are "hoisted" to the top of their scope upon execution. When a variable is declared with var, this hoisted definition is initialized to the value `undefined`, this allows usage of the variable before it is given its proper value and can lead to some nasty bugs. Variables declared with let or const are not initialized with a value and will throw an error if they are used before they are assigned a value.
+
+To Summarize:
+|Keyword|Scope          |Modifiability        |Initial Value|
+|-------|---------------|---------------------|-------------|
+|var    |global/function|re-declare and update|undefined    |
+|let    |block          |update only          |uninitialized|
+|const  |block          |neither              |uninitialized|
+
+**Note:** With the introduction of let and const, best practice is to **stop using var**
+### Comparison operators
+JavaScript includes two different operators to compare variables in a conditional statement; the equality operator (==), and the identity operator (===). While both compare the two variables and return a boolean, they differ in that the equality operator will attempt to convert both variables to the same type before comparing them while the identity operator will not. This is important to keep in mind when comparing varied types as these automatic conversions can be unintuitive. In general, to match the behavior of other languages, it is best to use the identity operator and convert explicitly.
+
+For example while `"3" == 3` is true, `"3" === 3` is false as the types are not modified.
+
+[See also](https://howtodoinjava.com/javascript/javascript-equality-vs-identity-operators/)
+
+### Data Types
+- integer
+- string
+- float
 
 ## Supported Paradigms
 - Object Oriented - classes, objects, etc
@@ -13,3 +68,7 @@
 
 ## Under-the-hood
 - Javascript engine - v8
+
+## References
+- [== vs ===](https://howtodoinjava.com/javascript/javascript-equality-vs-identity-operators/)
+- [var, let, const](https://www.freecodecamp.org/news/var-let-and-const-whats-the-difference/)
