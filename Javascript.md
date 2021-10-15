@@ -72,3 +72,6 @@ For example while `"3" == 3` is true, `"3" === 3` is false as the types are not 
 ## References
 - [== vs ===](https://howtodoinjava.com/javascript/javascript-equality-vs-identity-operators/)
 - [var, let, const](https://www.freecodecamp.org/news/var-let-and-const-whats-the-difference/)
+- [Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
+- [Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)
+- [Destructuring assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)
