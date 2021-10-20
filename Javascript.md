@@ -60,7 +60,25 @@ For example while `"3" == 3` is true, `"3" === 3` is false as the types are not 
 - float
 
 ## Supported Paradigms
-- Object Oriented - classes, objects, etc
+JavaScript is a general purpose language that is mostly used for web development, but with runtimes like node.js, has branched out into desktop apps as well.
+
+JavaScript code is commonly a mix of both object oriented and functional programming styles. Object oriented programming is often used to define the structure of data in a program while the features of functional programming, especially anonymous functions, lend themselves well to the event driven nature of the web. If desired, code can also be written in a more imperative or procedural way, which can be useful for simpler scripts.
+
+Some paradigms that aren't supported include declarative and logical. In declarative programming the programmer defines what should happen but not how it should happen. Markup languages and SQL are good examples of declarative languages. Logical programming defines a set of facts and rules which the language engine uses to automatically solve for given goals. This style has mostly fallen out of favor, and is mostly incompatible with other paradigms so only a few languages support it.
+
+|Paradigm       |Supported|Benefit                                                                   |
+|---------------|---------|--------------------------------------------------------------------------|
+|Object-Oriented|Yes      |Highly structured, easy to group functionality                            |
+|Imperative     |Yes      |Simple listing of commands, one thing after another                       |
+|Procedural     |Yes      |Imperative + common procedures can be separated out and re-used           |
+|Functional     |Yes      |No global state, easy to reason about                                     |
+|Event-Driven   |Yes      |Listeners and callbacks - easily handle asynchronous events               |
+|Declarative    |No       |Declare what should happen, not how - e.g. SQL                            |
+|Logical        |No       |Specify facts and rules, the language engine finds solutions automatically|
+
+### Promises
+Javascript handles asynchronous programming using a concept called promises. A promise is basically a container for the result of some asynchronous computation, which keeps track of the completion state of that function. A promise has three states, pending, complete, and rejected. A pending promise has not completed its operation as of yet and so has no value to return to the main program. When a promise completes the main thread can access the result of the promise. If a promise is rejected, that means that the operation encountered an error and will that rather than a value.
+
 
 ## Data Structures and Libraries
 - Lists
@@ -75,3 +93,4 @@ For example while `"3" == 3` is true, `"3" === 3` is false as the types are not 
 - [Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
 - [Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)
 - [Destructuring assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)
+- [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
