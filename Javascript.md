@@ -64,7 +64,7 @@ JavaScript is a general purpose language that is mostly used for web development
 
 JavaScript code is commonly a mix of both object oriented and functional programming styles. Object oriented programming is often used to define the structure of data in a program while the features of functional programming, especially anonymous functions, lend themselves well to the event driven nature of the web. If desired, code can also be written in a more imperative or procedural way, which can be useful for simpler scripts.
 
-Some paradigms that aren't supported include declarative and logical. In declarative programming the programmer defines what should happen but not how it should happen. Markup languages and SQL are good examples of declarative languages. Logical programming defines a set of facts and rules which the language engine uses to automatically solve for given goals. This style has mostly fallen out of favor, and is mostly incompatible with other paradigms so only a few languages support it.
+Some paradigms that aren't well supported include declarative and logical. In declarative programming the programmer defines what should happen but not how it should happen. Markup languages and SQL are good examples of declarative languages. JavaScript isn't explicitly declarative but a programmer could write functions to be used in a declarative way. Logical programming defines a set of facts and rules which the language engine uses to automatically solve for given goals. This style has mostly fallen out of favor, and is mostly incompatible with other paradigms so only a few languages like Prolog support it.
 
 |Paradigm       |Supported|Benefit                                                                   |
 |---------------|---------|--------------------------------------------------------------------------|
@@ -73,7 +73,7 @@ Some paradigms that aren't supported include declarative and logical. In declara
 |Procedural     |Yes      |Imperative + common procedures can be separated out and re-used           |
 |Functional     |Yes      |No global state, easy to reason about                                     |
 |Event-Driven   |Yes      |Listeners and callbacks - easily handle asynchronous events               |
-|Declarative    |No       |Declare what should happen, not how - e.g. SQL                            |
+|Declarative    |Semi     |Declare what should happen, not how - e.g. SQL                            |
 |Logical        |No       |Specify facts and rules, the language engine finds solutions automatically|
 
 ### Promises
