@@ -77,12 +77,42 @@ Some paradigms that aren't well supported include declarative and logical. In de
 |Logical        |No       |Specify facts and rules, the language engine finds solutions automatically|
 
 ### Promises
-Javascript handles asynchronous programming using a concept called promises. A promise is basically a container for the result of some asynchronous computation, which keeps track of the completion state of that function. A promise has three states, pending, complete, and rejected. A pending promise has not completed its operation as of yet and so has no value to return to the main program. When a promise completes the main thread can access the result of the promise. If a promise is rejected, that means that the operation encountered an error and will that rather than a value.
+Javascript handles asynchronous programming using a concept called promises. A promise is basically a container for the result of some asynchronous computation, which keeps track of the completion state of that function. A promise has three states, pending, complete, and rejected. A pending promise has not completed its operation as of yet and so has no value to return to the main program. When a promise completes the main thread can access the result of the promise. If a promise is rejected, that means that the operation encountered an error and will return that rather than a value.
+
+There are a couple of ways to access the value of a promise in the latest versions of JavaScript, with the main two being .then and await. 
+
+.then was introduced alongside promises as the first method of access, it is chained after the function call which will return a promise and defines a callback function to run when the promise completes. For example, you might have a function that is waiting for a response from an api and so it returns a promise. Using the then function would look something like `someApiCall().then(onSuccess, onFailure)` which defines what should be done if the promise is fufilled and if it is rejected. One major benefit of this approach is chaining, where multiple .then functions are chained on the end of a promise. Using chaining, you could get some data from one api, then pass it to another, then pass the data from that to a function that does a bunch of processing and then finally print something to the screen or write a file, all with chained .then calls.
+
+The await keyword was added along with the async keyword which defines asynchronous functions and can only be used within them. Essentially, this keyword pauses the execution of the function it is called in and waits for a promise to be resolved before allowing execution to continue. Since it returns the value of the promise when one is available, it can be used like this `let response = await someApiCall()` and then the response value could be used by the rest of the function, this can save a lot of indentation when used as an alternative to callback functions.
 
 
 ## Data Structures and Libraries
-- Lists
-- Node.js
+### Data Structures
+In JavaScript, everything is either a primitive data type or an object ([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)). That said, objects allow a great deal of flexibility and the language supports some common data structures through objects out of the box, arrays and sets are some of the most commonly used while JSON is a major benefit of the JavaScript language.
+
+"Arrays are regular objects for which there is a particular relationship between integer-keyed properties and the length property." ([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)) - in layman's terms, arrays are a collection of other objects which are each identified by a unique number - their index. This makes them work very similar to arrays in Java and many other programming languages. JavaScript provides a number of array methods through the prototype system that make working with arrays simpler, the length of an array does not need to be defined at creation, objects are added with the `push()` method and removed with `pop()`, array length is a property, and functions like `indexOf()` make finding elements a breeze. In addition, JavaScript now provides typed arrays to allow for more consistency and efficiency when you know beforehand that all the elements an array contains will be of the same type.
+
+Maps and Sets are known as "keyed collections" and both relate keys to values, in a map, both are set by the programmer (much like dictionaries in Python) while a set duplicates the value to both to create a unique set of objects. These keys and values can be any primitive type or object which allows a great deal of flexibility when working with them. 
+
+Sets are a easy way to ensure that a list has no duplicate items as when a duplicate is added to a set, it is simply ignored. Sets implement many of the same methods as arrays and can generally be used interchangeably, one notable difference is that sets cannot be indexed directly, though `Set.values()` will return an indexable form of the collection. 
+
+Since objects in JavaScript are more or less a collection of keys and values, they are very similar to maps on the surface. Some of the major differences are that maps do not include any default values like objects do, they maintain the order of their keys as they were inserted, and they can be easily iterated over; more details [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map).
+
+As previously mentioned, objects in JavaScript are more or less a set of keys and values, however through prototyping they can also define functionality that each object will be able to perform. In recent versions of JavaScript, the class keyword was introduced to simplify defining objects with many functions and just generally make the syntax look more similar to other languages. JavaScript supports inheritance through this system as well as many other object oriented concepts, a fairly recent addition being easy private variables.
+
+JavaScript Object Notation, or JSON, is a way of representing JavaScript objects in a textual format. It is often used for data exchange between websites and almost every API out there will return information encoded in JSON. This feature is so useful that many other programming languages have modules that can read JSON into their object format. JSON is a major benefit of the JavaScript language and makes interacting with other web services very easy and very powerful. This is probably a major contributor to the interconnected-ness of the modern internet.
+
+To recap:
+|Data Structure|Main Benefit                                                    |Notes                                                      |
+|--------------|----------------------------------------------------------------|-----------------------------------------------------------|
+|Array         |Store and process related data easily                           |More Java-like than Python-like                            |
+|Map           |Store information organized by an easily accessible key         |Very similar to Python dictionaries                        |
+|Set           |Store a unique set of objects, no duplicates                    |Makes removing duplicates from a list trivial              |
+|Object        |Very generic, functionality can be added through prototyping    |New class keyword makes creating objects much more familiar|
+|JSON          |Store the information that an object encodes in a textual format|Super great for communicating with APIs and the like       |
+
+### Libraries
+Libraries in JavaScript have traditionally been included one at a time in the HTML file for a webpage. With node.js and npm (node package manager), installing and managing libraries is far simpler and has led to an explosion in the number of available libraries. Some of the most useful ones include libraries like XMLHttpRequests to interact with other services, the plethora of unit testing frameworks to choose from, authentication, user interfaces, automation, database interaction, and many, many, more.
 
 ## Under-the-hood
 - Javascript engine - v8
@@ -95,3 +125,4 @@ Javascript handles asynchronous programming using a concept called promises. A p
 - [Destructuring assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)
 - [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 - [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest)
+- [Types and Data Structures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)
