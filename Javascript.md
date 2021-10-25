@@ -148,10 +148,44 @@ JavaScript has historically been an interpreted language, recently however, many
 
 ### Important Concepts
 - Execution context
+  - Stores everything that is needed to run a program; variable names and values; function names and definitions; and all the program instructions.
+  - There exists a global execution context as well as an execution context for each function (this is to do with scope).
+  - There is only one global execution context which holds all the global variables and functions.
+  - Each function creates a new execution context which holds all its local variables and any child functions **every time it is executed**.
 - Stack
+  - A stack is known as a First-in-Last-Out structure where each new element is added on top of the last and must be removed from the stack before the next element can be removed.
+  - In JavaScript, like many other languages, "stack frames" are added and removed from the execution stack in order to control the program flow.
+  - A new stack frame is created for each execution context which holds all the variables it needs.
+  - When the execution of one frame is done, control passes back to the caller so it can continue. 
 - Lexical and Variable environments
+  - Variable environments are declared for each new execution context and hold all variables declared with the `var` keyword.
+  - Lexical environments on the other hand are defined for each block and hold variables declared with `let` and `const`.
+  - This means each execution context can have multiple lexical environments
 - Closure
+  - Prevents the lexical environment of a function defined in one outer environment from being modified by the environment that calls it.
+  - For example:
+    ```JavaScript
+    function functionA() {
+        let outer = "function A"; // functionA's lexical environment
+
+        function functionB() {
+            console.log(outer);
+        }
+  
+        return functionB;
+    }
+
+    function functionC(innerFunction) {
+        let outer = "function C"; // functionC's lexical environment
+
+        innerFunction(); // will conosole.log function A
+    }
+    ```
+    When called by function C, function B still prints the variable that was defined in function A! Even when called by another function, the lexical environment of function B is not changed and remains as it was defined.
 - Scope
+  - All these different environments are generally summed as as different variable "scopes". 
+  - `var` variables are available in the same function's scope while `let` and `const` variables are only available in the same block's scope.
+- [See also](https://javascript.plainenglish.io/javascript-under-the-hood-a-comprehensive-look-at-scope-and-closure-9ccfb1bfbfb7)
 
 ### v8 Engine
 Node.js is built using the v8 JavaScript engine which was originally developed for Google Chrome but has since been open-sourced. The engine is implemented in C++ and compiles JavaScript code down to machine code just before execution. This combined with their efficient garbage collector implementation has made it one of the most performant JavaScript runtimes out there. ([ref](https://v8.dev/))
