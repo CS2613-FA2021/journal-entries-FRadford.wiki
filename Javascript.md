@@ -55,9 +55,16 @@ For example while `"3" == 3` is true, `"3" === 3` is false as the types are not 
 [See also](https://howtodoinjava.com/javascript/javascript-equality-vs-identity-operators/)
 
 ### Data Types
-- integer
-- string
-- float
+Mostly taken from (here)[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures]
+|Type     |Description                                                   |
+|---------|--------------------------------------------------------------|
+|Boolean  |Represents a True or False value                              |
+|Null     |Points to a non-existent value                                |
+|Undefined|Has not been assigned a value                                 |
+|Number   |Stores double precision floating point values                 |
+|BigInt   |Stores integers of arbitrary value                            |
+|String   |A collection of characters which can be indexed               |
+|Symbol   |A unique and immutable value that can be used as an Object key|
 
 ## Supported Paradigms
 JavaScript is a general purpose language that is mostly used for web development, but with runtimes like node.js, has branched out into desktop apps as well.
@@ -134,10 +141,10 @@ To recap:
 |JSON          |Store the information that an object encodes in a textual format|Super great for communicating with APIs and the like       |
 
 ### Libraries
-Libraries in JavaScript have traditionally been included one at a time in the HTML file for a webpage. With node.js and npm (node package manager), installing and managing libraries is far simpler and has led to an explosion in the number of available libraries. Some of the most useful ones include libraries like XMLHttpRequests to interact with other services, the plethora of unit testing frameworks to choose from, authentication, user interfaces, automation, database interaction, and many, many, more.
+Libraries in JavaScript have traditionally been included one at a time in the HTML file for a webpage. With node.js and npm (node package manager), installing and managing libraries is far simpler and has led to an explosion in the number of available libraries. Some of the most useful ones include libraries like XMLHttpRequests to interact with other services, the plethora of unit testing frameworks to choose from, authentication, user interfaces, automation, database interaction, and many, many, more. Libraries exist to satisfy almost any functionality that you can think of and are widely used to simplify and empower JavaScript development.
 
 ## Under-the-hood
-- Javascript engine - v8
+Node.js is built using the v8 JavaScript engine which was originally developed for Google Chrome.
 
 ## References
 - [== vs ===](https://howtodoinjava.com/javascript/javascript-equality-vs-identity-operators/)
