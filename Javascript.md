@@ -144,7 +144,17 @@ To recap:
 Libraries in JavaScript have traditionally been included one at a time in the HTML file for a webpage. With node.js and npm (node package manager), installing and managing libraries is far simpler and has led to an explosion in the number of available libraries. Some of the most useful ones include libraries like XMLHttpRequests to interact with other services, the plethora of unit testing frameworks to choose from, authentication, user interfaces, automation, database interaction, and many, many, more. Libraries exist to satisfy almost any functionality that you can think of and are widely used to simplify and empower JavaScript development.
 
 ## Under-the-hood
-Node.js is built using the v8 JavaScript engine which was originally developed for Google Chrome.
+JavaScript has historically been an interpreted language, recently however, many implementations have added a just-in-time compiler to increase performance.
+
+### Important Concepts
+- Execution context
+- Stack
+- Lexical and Variable environments
+- Closure
+- Scope
+
+### v8 Engine
+Node.js is built using the v8 JavaScript engine which was originally developed for Google Chrome but has since been open-sourced. The engine is implemented in C++ and compiles JavaScript code down to machine code just before execution. This combined with their efficient garbage collector implementation has made it one of the most performant JavaScript runtimes out there. ([ref](https://v8.dev/))
 
 ## References
 - [== vs ===](https://howtodoinjava.com/javascript/javascript-equality-vs-identity-operators/)
@@ -155,3 +165,5 @@ Node.js is built using the v8 JavaScript engine which was originally developed f
 - [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 - [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest)
 - [Types and Data Structures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)
+- [v8 Engine](https://v8.dev/)
+- [Under the Hood](https://javascript.plainenglish.io/javascript-under-the-hood-a-comprehensive-look-at-scope-and-closure-9ccfb1bfbfb7)
