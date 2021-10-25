@@ -81,10 +81,32 @@ Javascript handles asynchronous programming using a concept called promises. A p
 
 There are a couple of ways to access the value of a promise in the latest versions of JavaScript, with the main two being .then and await. 
 
-.then was introduced alongside promises as the first method of access, it is chained after the function call which will return a promise and defines a callback function to run when the promise completes. For example, you might have a function that is waiting for a response from an api and so it returns a promise. Using the then function would look something like `someApiCall().then(onSuccess, onFailure)` which defines what should be done if the promise is fufilled and if it is rejected. One major benefit of this approach is chaining, where multiple .then functions are chained on the end of a promise. Using chaining, you could get some data from one api, then pass it to another, then pass the data from that to a function that does a bunch of processing and then finally print something to the screen or write a file, all with chained .then calls.
+.then was introduced alongside promises as the first method of access, it is chained after the function call which will return a promise and defines a callback function to run when the promise completes. For example, you might have a function that is waiting for a response from an api and so it returns a promise. Using the then function would look something like `someApiCall().then(onSuccess, onFailure)` which defines what should be done if the promise is fufilled and if it is rejected. One major benefit of this approach is chaining, where multiple .then functions are chained on the end of a promise. Using chaining, you could get some data from one api, then pass it to another, then pass the data from that to a function that does a bunch of processing and then finally print something to the screen or write a file, all with chained .then calls, something like this:
+```JavaScript
+getSomething("search string")
+.then(function(searchResult) {
+    return getSomethingElse(searchResult);
+})
+.then(function(apiResult) {
+    return doSomeProcessing(apiResult);
+})
+.then(function(final) {
+    console.log("Did some processing and got: " + final);
+});
+```
 
-The await keyword was added along with the async keyword which defines asynchronous functions and can only be used within them. Essentially, this keyword pauses the execution of the function it is called in and waits for a promise to be resolved before allowing execution to continue. Since it returns the value of the promise when one is available, it can be used like this `let response = await someApiCall()` and then the response value could be used by the rest of the function, this can save a lot of indentation when used as an alternative to callback functions.
+The await keyword was added along with the async keyword which defines asynchronous functions and can only be used within them. Essentially, this keyword pauses the execution of the function it is called in and waits for a promise to be resolved before allowing execution to continue. Since it returns the value of the promise when one is available, it can be used like this `let response = await someApiCall()` and then the response value could be used by the rest of the function, this can save a lot of indentation when used as an alternative to callback functions but is a bit less elegant when it comes to chaining. The previous example could be implemented using async and await like this:
+```JavaScript
+async function processApi(searchString) {
+    let searchResult = await getSomething(searchString);
+    let apiResult = await getSomethingElse(searchResult);
+    let final = await doSomeProcessing(apiResult);
 
+    console.log("Did some processing and got: " + final);
+};
+```
+
+But this approach really lends itself better to fewer await calls as they can get lost in the function easily.
 
 ## Data Structures and Libraries
 ### Data Structures
