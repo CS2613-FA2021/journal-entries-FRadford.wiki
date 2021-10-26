@@ -153,7 +153,7 @@ JavaScript has historically been an interpreted language, recently however, many
   - There is only one global execution context which holds all the global variables and functions.
   - Each function creates a new execution context which holds all its local variables and any child functions **every time it is executed**.
 - Stack
-  - A stack is known as a First-in-Last-Out structure where each new element is added on top of the last and must be removed from the stack before the next element can be removed.
+  - A stack is a First-in-Last-Out structure where each new element is added on top of the last and elements must be removed from the top down.
   - In JavaScript, like many other languages, "stack frames" are added and removed from the execution stack in order to control the program flow.
   - A new stack frame is created for each execution context which holds all the variables it needs.
   - When the execution of one frame is done, control passes back to the caller so it can continue. 
