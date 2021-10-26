@@ -190,6 +190,15 @@ JavaScript has historically been an interpreted language, recently however, many
 ### v8 Engine
 Node.js is built using the v8 JavaScript engine which was originally developed for Google Chrome but has since been open-sourced. The engine is implemented in C++ and compiles JavaScript code down to machine code just before execution. This combined with their efficient garbage collector implementation has made it one of the most performant JavaScript runtimes out there. ([ref](https://v8.dev/))
 
+## Final Thoughts
+JavaScript is probably not a language I will use extensively from here on out, but I do like how easy asynchronous programming is once you understand promises and of course it is the language of the web and if I ever do any web development I can guarantee that I'll be using it again.
+
+Probably the most difficult part of working with JavaScript for me is the level of uncertainty I seem to have with the value of a variable. With all the implicit conversions, and strange scoping behaviors I find myself working with the wrong type pretty often. This doesn't seem to happen as much with Python, maybe that's because I have more experience with it, or maybe its dynamic typing is just more robust but either way, I ran into issues with types pretty frequently during the assignment.
+
+A fair amount of oddities arise from the split between ES6 and before which can make it difficult to find answers online that work with ES6 code. With unit testing in particular, I ran into an issue where jest could not deal with files that used import and export statements. Almost all the solutions I found online suggested using another library to convert ES6 imports to require statements at runtime until I finally found the configuration option I needed to make it work natively. This particular issue was because jest has only recently started supporting ES6 as far as I can tell but I imagine that many packages have similar troubles. This is not unlike the transition from Python 2 to Python 3 when I think about it, but I mostly never had any issues with that since I didn't start learning Python before Python 3 was widely supported.
+
+On a more positive note, JavaScript with node is far more performant than I have been led to believe from what I have read online. This is probably down to the JIT compiler used by the v8 engine but it was surprising to me that even very large matrices could be summed in just a few milliseconds. I would have to do more looking into it, but because of the compiler, it might be more performant than Python in a lot of cases.
+
 ## References
 - [== vs ===](https://howtodoinjava.com/javascript/javascript-equality-vs-identity-operators/)
 - [var, let, const](https://www.freecodecamp.org/news/var-let-and-const-whats-the-difference/)
