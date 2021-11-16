@@ -1,7 +1,7 @@
 ## Syntax and Semantics
 Racket uses an older style of syntax similar to languages like Lisp and Scheme which is very different from modern languages like Java, Python, and JavaScript. 
 
-- everything in brackets
+- everything in brackets (S-expression)
 - operators can be thought of as functions
 - (function arg1 arg2) for example
 - (+ 1 2) => 3
@@ -16,6 +16,7 @@ Racket is primarily a functional language but does support some object oriented 
 - slideshow
 
 ## Under the hood
+One of Rackets main stated use-cases is to write other languages, the language definition at the top of each file is an important part of the language. For example the "slideshow" language is written in racket and is built to create slideshow presentations in a programmatic way. Another example is the "Pollen" language which is built to create documentation and e-books.
 - dynamic typing - similar to python
 - interpreted 
 
