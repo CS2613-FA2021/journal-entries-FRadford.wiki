@@ -11,14 +11,8 @@ As such, the language has no real concept of keywords, `define` for example, whi
 |Character|A single character|
 |String|A string of characters|
 
-- everything in brackets (S-expression)
-- operators can be thought of as functions
-- (function arg1 arg2) for example
-- (+ 1 2) => 3
-- define keyword defines both functions and variables
-
 ## Supported Paradigms
-Racket is primarily a functional language but does support some object oriented features.
+Racket is primarily a functional language, other paradigms could be implemented using the tools available (see [ProfessorJ](https://docs.racket-lang.org/profj/index.html)), but in general, Racket is made for the functional paradigm.
 
 ## Data Structures and Libraries
 - list type is linked list
