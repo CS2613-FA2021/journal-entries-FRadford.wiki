@@ -48,6 +48,8 @@ Recursion works really well with Racket, so much so that it is often easier to w
 
 Due to some optimizations and implementation choices that the Racket developers made, recursion in racket doesn't have the same memory costs as it does in other languages and can often be reduced to use the same memory as the equivalent iterative approach! This is a large part of what makes many Racket programs recursively defined.
 
+This code snippet also highlights that there is no return keyword in Racket! This can be a bit difficult to reason with at first, but essentially, a function will return the last thing declared in it. For example the base case here, is simply the word `nums` this signals to the program that we would like to return the `nums` list from the function when it is finished.
+
 ### Iteration
 There are still some cases where recursion isn't the best solution and so Racket also supports loops to allow for iterative processes to be implemented. That said, you won't find a while loop defined in Racket as this type of loop can almost always be defined recursively, what you will find is a flexible for loop that allows easy iteration over data structures.
 
@@ -72,7 +74,23 @@ Some examples include:
 ; => 0: a 1: b 2: c
 ```
 ## Supported Paradigms
-Racket is primarily a functional language, other paradigms could be implemented using the tools available (see [ProfessorJ](https://docs.racket-lang.org/profj/index.html)), but in general, Racket is made for the functional paradigm.
+As previously mentioned, everything in the base Racket language is a function, however by creating a new language, the programmer can parse a file however they like. In [ProfessorJ](https://docs.racket-lang.org/profj/index.html) for example, the language code is written to parse Java code into the Racket language. Theoretically this allows any paradigm to be implemented in Racket while the language itself is functional.
+
+In practice though, when writing programs with the Racket language, they will be mostly functional. However since Racket allows function calls outside of functions, it is also possible to write code in a more imperative or procedural way.
+
+### Anonymous Functions
+One of the main benefits of functional programming is the ability to write [anonymous functions](https://docs.racket-lang.org/guide/syntax-overview.html#%28part._.Anonymous_.Functions_with_lambda%29).
+> Programming in Racket would be tedious if you had to name all of your numbers ... It turns out that having to name all your functions can be tedious, too.
+
+Racket allows functions to be defined as a `lambda` expression which take no name for the function and therefore cannot be called again by name. This is useful in the case that a function is only used in one place and never again. For example the lambda function here is used to add an exclamation mark to the end of a string and is passed to a function which will apply it twice to a given string. Being so simple and unlikely to be needed outside of this context, it makes more sense to use an anonymous function here rather than defining it above and then using it.
+``` Racket
+(define (twice function value)
+    (function (function value))
+)
+
+(twice (lambda (string) (string-append string "!")) "hello")
+; => "hello!!"
+```
 
 ## Data Structures and Libraries
 - list type is linked list
