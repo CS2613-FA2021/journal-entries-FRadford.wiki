@@ -151,6 +151,8 @@ Personally, I struggled with the syntax of Racket a fair deal. Being so differen
 
 I will probably not use Racket much after this, I believe that if I did it wouldn't take long before I run into a problem I can't solve and with the community being smaller, it may be difficult to find help. In contrast, Python and Java are equally capable languages and they have much larger communities which makes finding solutions to difficult problems far easier.
 
+The one aspect of the language that I might come back for is the fact that it is structured to make creating new languages easier. If I were ever going to create a new language to do something specific, Racket might be a good option to do that with as many of the difficult implementation details are already taken care of, compared to using a language like C.
+
 ## References
 - [Racket docs](https://docs.racket-lang.org/)
 - [Learn Racket in Y minutes](https://learnxinyminutes.com/docs/racket/)
