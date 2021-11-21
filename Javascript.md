@@ -55,7 +55,7 @@ For example while `"3" == 3` is true, `"3" === 3` is false as the types are not 
 [See also](https://howtodoinjava.com/javascript/javascript-equality-vs-identity-operators/)
 
 ### Data Types
-Mostly taken from (here)[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures]
+Mostly taken from [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)
 |Type     |Description                                                   |
 |---------|--------------------------------------------------------------|
 |Boolean  |Represents a True or False value                              |
