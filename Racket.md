@@ -93,15 +93,65 @@ Racket allows functions to be defined as a `lambda` expression which take no nam
 ```
 
 ## Data Structures and Libraries
-- list type is linked list
-- hash map
-- slideshow
+### Lists and Pairs
+> A list is recursively defined: it is either the constant null, or it is a pair whose second value is a list.
+
+[Lists](https://docs.racket-lang.org/reference/pairs.html) in Racket are implemented as linked lists and can be constructed using either `list`, `cons`, or `'` as a shorthand. Lists and Pairs in Racket are immutable, meaning that their values cannot be modified once they are linked and the whole list must be re-created to modify any value.
+
+|Function|Behavior|Examples|
+|--------|--------|--------|
+|`cons`  |Creates a pair from the two given arguments, the first argument is linked to the next|`(cons 1 2) => (1 2)`, `(cons 1 (list 2 3)) => (1 2 3)`|
+|`list`  |Creates a list from its given arguments, not very useful for adding to lists|`(list 1 2) => (1 2)`, `(list (list 1 2) 3) => ((1 2) 3)`|
+|`'`     |Shorthand for `list`|`'(1 2) => (1 2)`, `'('(1 2) 3) => ((1 2) 3)`|
+
+There is a wide array of built-in functions that operate on lists in Racket, some of most useful include `map`, `filter`, `remove`, `sort`, and `member` but there are many, many more ([see docs](https://docs.racket-lang.org/reference/pairs.html)).
+
+### Hash Tables
+Hash tables are very similar to dictionaries in Python, as they map keys to values. Hash tables can be either mutable or immutable so that the programmer can choose which makes more sense for their application. Mutable tables are defined with `make-hash`, `make-hasheqv`, or `make-hasheq` depending on the comparison operator that will be used for comparing keys. Conversely, immutable tables are defined with `hash`, `hasheqv`, and `hasheq` respectively. For example:
+```Racket
+(define fruits (hash "apple" 'red "banana" 'yellow)) ; define an immutable hash table
+
+(hash-ref fruits "apple") ; => 'red
+(hash-ref fruits "coconut") ; => hash-ref: no value found for key: "coconut"
+```
+`hash-set` will return a new hash-table with the updated value when used on a immutable table while it will simply update the table if used on a mutable table.
+
+### Libraries
+Libraries in Racket are often implemented as a "language", though they are sometimes included directly into a Racket program using `require`. For example the slideshow library can either be included with `#lang slideshow` or with `(require slideshow)`. In the case of the slideshow package, it makes no difference as the slideshow language also exports all the functions from base Racket. The base language includes a lot of functionality, but modules exist for interacting with xml, working with dates, and more. While not exhaustive due to the relative lack of popularity of the language, the `raco` command line tool can be used to install packages from the Racket package database. Many of these packages are listed in the [Racket docs](https://docs.racket-lang.org/index.html).
+
+#### Notable Libraries / Languages
+|Title|Purpose|
+|-----|-------|
+|xml  |Used to read and write XML files|
+|Pollen|Used for writing e-books with rich features|
+|Slideshow|Used for create slideshow presentations programmatically|
 
 ## Under the hood
-One of Rackets main stated use-cases is to write other languages, the language definition at the top of each file is an important part of the language. For example the "slideshow" language is written in racket and is built to create slideshow presentations in a programmatic way. Another example is the "Pollen" language which is built to create documentation and e-books.
-- dynamic typing - similar to python
-- interpreted 
+Racket is a dynamically typed language, similar to Python. Unlike JavaScript, Racket does not implicitly convert between types before comparisons or other operations. Racket also implements a precise garbage collector among various other optimizations.
+
+Racket is a compiled language. In the interactive environment, the code is compiled on-the-fly and not saved out to a file after running the program. This can give the impression that Racket is an interpreted language because it does the compilation step automatically, but this compilation step is what makes the language not interpreted. Alternatively, the command line tool `raco` can be used to export a compiled file to disk or even to bundle a program into an executable ([Docs](https://docs.racket-lang.org/guide/performance.html?q=compiler#%28part._.J.I.T%29)).
+
+### Languages
+One of Racket's main use-cases is to write other languages, the language definition at the top of each file defines how that file will be executed. This essentially works by using Racket to parse another file into Racket expressions and then executing them. For example the "slideshow" language is written in Racket and is built to create slideshow presentations in a programmatic way. Another example is the "Pollen" language which is built to create documentation and e-books.
+
+Scrolling through the libraries listed in the Racket docs, you'll find packages that implement many different languages in Racket such as Java, JavaScript, and Scheme. You'll also find many languages that have been implemented exclusively in Racket like Pollen, Heresy, and Pie. The author of [Beautiful Racket](https://beautifulracket.com/) strongly advocates for using Racket to write domain specific languages in his book (which he wrote using Pollen).
+
+### Implementations
+There are two main implementations of the Racket language, CS and BC, CS has been the default since Racket version 8.0. The CS implementation is implemented in the Chez Scheme language, a variant of Scheme. The older BC implementation was implemented in C, which itself has two distinct implementations with the main difference between them being in the garbage collector. In practice, there is little difference between the two implementations ([Docs](https://docs.racket-lang.org/guide/performance.html#%28tech._c%29)).
+
+### Recap
+- Racket is a compiled language - performance is good
+- The standard implementation is in Chez Scheme
+- Racket is a good base to build other languages on top of
+- Dynamically typed
+- Automatic memory management
+
+## Final Thoughts
+Personally, I struggled with the syntax of Racket a fair deal. Being so different from the other languages that I know makes it hard to look at a Racket file and quickly understand what each procedure is doing. Racket's focus on recursion over iteration was also jarring to me and I struggled to solve the assignment questions in the way I usually would in another language. That said, once I embraced this different way of thinking, I could imagine a way to solve each problem with recursion instead of loops.
+
+I will probably not use Racket much after this, I believe that if I did it wouldn't take long before I run into a problem I can't solve and with the community being smaller, it may be difficult to find help. In contrast, Python and Java are equally capable languages and they have much larger communities which makes finding solutions to difficult problems far easier.
 
 ## References
-[Racket docs](https://docs.racket-lang.org/)
-[Learn Racket in Y minutes](https://learnxinyminutes.com/docs/racket/)
+- [Racket docs](https://docs.racket-lang.org/)
+- [Learn Racket in Y minutes](https://learnxinyminutes.com/docs/racket/)
+- [Beautiful Racket](https://beautifulracket.com/)
