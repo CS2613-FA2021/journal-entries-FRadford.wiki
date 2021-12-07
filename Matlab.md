@@ -134,6 +134,26 @@ Matlab is a fairly old programming language, it was originally programmed in For
 ### Memory Management
 Matlab has automatic memory management, which allows the user to ignore what's happening in memory so that they can focus on the problem they are trying to solve. Variables are usually passed by value into functions rather than by reference but the compiler optimizes this by checking if values are actually changed in the function before creating a copy ([see also](https://blogs.mathworks.com/loren/2006/05/10/memory-management-for-functions-and-variables/)). Similarly, members of structure that are not changed by an operation are not copied, only those that are modified are copied for the operation.
 
+For example, this function only modifies the variable `a` so only that variable is copied and passed by value while the others are passed by reference to save time and memory.
+```Matlab
+function y = foo(x,a,b)
+    a(1) = a(1) + 12; 
+    y = a * x + b;
+end
+```
+
+### Language Attributes
+* Matlab is dynamically typed (similar to Python, types must be explicitly converted)
+* Matlab is a compiled language
+* Matlab is a very large language (the installed size of the runtime is around 2GB)
+* Matlab has automatic memory management
+* Matlab is mostly written in C these days
+
+## Final Thoughts
+Compared to Racket, Matlab's syntax was a breeze to learn. It has some quirks compared to other languages, function and class definitions are a bit backwards comparatively but I found them easy to work around. For engineering work, Matlab provides a good selection of packages for simulations and analysis and I don't see it losing its foothold there anytime soon.
+
+Matlab is good at what it does and once you know what you're doing it can be very fast to program in due to all the built in high level functions. Python is probably my go to for most things but it is nice that Matlab includes plotting functions by default unlike Python which has a few competing libraries at this point. Personally, I can't see myself paying for a license but while I have access to the language through the university I will probably find times to use it. If I had known about Matlab before the digital logic class I'm taking I would probably have looked into the HDL coder package as Matlab is much nicer to write than the VHDL that class has focused on.
+
 ## References
 - [Matlab Documentation](https://www.mathworks.com/help/)
 - [Matlab Under the Hood](https://blogs.mathworks.com/loren/2006/05/10/memory-management-for-functions-and-variables/)
